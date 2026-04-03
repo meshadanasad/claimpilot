@@ -75,8 +75,16 @@ uvicorn app.main:app --reload
 
 ### 4. Test
 
+**Local Testing:**
 ```bash
 curl -X POST http://localhost:8000/api/process \
+  -F "claim_id=CLM-001" \
+  -F "file=@final_image_protected.pdf"
+```
+
+**Live API (Render):**
+```bash
+curl -X POST https://claimpilot-0hai.onrender.com/api/process \
   -F "claim_id=CLM-001" \
   -F "file=@final_image_protected.pdf"
 ```
