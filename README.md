@@ -17,7 +17,7 @@ POST /api/process (claim_id + PDF)
          │
          ▼
     ┌──────────┐
-    │PDF Loader │  ← Renders pages to images + extracts text (PyMuPDF)
+    │PDF Loader│  ← Renders pages to images + extracts text (PyMuPDF)
     └────┬─────┘
          │
          ▼
@@ -30,7 +30,7 @@ POST /api/process (claim_id + PDF)
 ┌──────┐ ┌──────────┐ ┌──────────┐
 │  ID  │ │Discharge │ │   Bill   │  ← 3 parallel extraction agents
 │Agent │ │  Agent   │ │  Agent   │
-└──┬───┘ └────┬─────┘ └────┬─────┘
+└──┬───┘ └────┬─────┘ └────-┬────┘
    │          │             │
    └──────────┼─────────────┘
               ▼

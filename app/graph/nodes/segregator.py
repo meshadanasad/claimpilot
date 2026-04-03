@@ -74,12 +74,8 @@ async def _classify_all_pages(
 
 
 async def segregator_node(state: PipelineState) -> dict[str, Any]:
-    """Classify every page of the PDF using a single batched LLM call.
-
-    This replaces the per-page loop with a single multi-image Gemini call,
-    reducing API usage from N calls (one per page) to exactly 1 call total.
-    This is critical for staying within Free Tier rate limits (5 RPM / 20 RPD).
-    """
+    """Classify every page of the PDF using a single batched LLM call."""
+    
     num_pages = state["num_pages"]
     logger.info("Segregator: classifying %d pages in a single batched LLM call", num_pages)
 
